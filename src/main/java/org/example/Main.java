@@ -1,11 +1,23 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+
 public class Main {
     public static void main(String[] args) {
 
-        Orderservice order = new Orderservice();
+//        PaymentService service = new PaymentService();
+//
+//        OrderService order = new OrderService(service);
+//        order.placeOrder();
+
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+
+        OrderService order = context.getBean(OrderService.class);
         order.placeOrder();
+
+        PaymentService payment = context.getBean(PaymentService.class);
+        payment.pay();
     }
 }
